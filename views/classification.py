@@ -47,5 +47,4 @@ def render():
 
     # what the classification part shows
     st.markdown("The major family does most of the work in sorting high and low earning programs, and "
-                "graduation rate is the college trait that matters the most. This matches what the "
-                "regression models showed.")
+                "graduation rate is the college trait the tree relies on most.")

@@ -27,9 +27,9 @@ def render():
         f"{fields['Business'] * 100:.0f} in business, compared with {fields['Engineering'] * 100:.0f} in "
         f"engineering and {fields['Visual and Performing Arts'] * 100:.0f} in visual and performing arts.\n\n"
         f"Private nonprofit programs earn more on average, but about {abs(with_traits):.0f}% less than "
-        "public programs at colleges with similar traits. Out of the "
-        "college traits, graduation rate is the one that stands out, in the regression and in the "
-        "decision tree. And the pattern still holds seven years out, even though the college's share "
+        "public programs at colleges with similar traits. Out of the college traits, graduation rate is "
+        "the one that stands out in the decision tree. And the pattern still holds seven years out, even "
+        "though the college's share "
         f"grows a little (college only R² {seven.loc['College only', '4 years']:.0%} at 4 years vs. "
         f"{seven.loc['College only', '7 years']:.0%} at 7 years)."
     )
@@ -37,9 +37,9 @@ def render():
     st.header("What this means for students")
     st.markdown(
         "For most students, what they study tells you more about their early earnings than which college "
-        "they go to. This is especially true in fields like engineering, where programs pay about the same "
-        "almost anywhere. In computer science and business the college seems to matter more, so in those "
-        "fields it makes sense to compare the specific programs. None of this proves cause and effect."
+        "they go to. This is especially true in fields like engineering, where the college adds less. In "
+        "computer science and business the college seems to matter more, so in those fields it makes sense "
+        "to compare the specific programs. None of this proves cause and effect."
     )
 
     # limitations that apply to every result
