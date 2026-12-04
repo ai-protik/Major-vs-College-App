@@ -5,6 +5,7 @@ import streamlit as st
 from utils.shared import BLUE, DARK_GRAY, GRAY, LIGHT, ORANGE, load_data, money, style
 
 
+
 def render():
     programs, _ = load_data()
 
