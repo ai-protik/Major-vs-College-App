@@ -8,12 +8,14 @@ def render():
     programs, _ = load_data()
     r2, _ =main_split_r2()
 
+    # title, my name, and the bachelor's only note (Prof. Yun asked for this)
     st.title("Does your major matter more than your college?")
     st.markdown("#### Early career earnings across U.S. bachelor's programs")
     st.markdown(f"**{AUTHOR}** · {COURSE}")
     st.info("This project only looks at **bachelor's** programs. Associate's, master's, "
             "and doctoral programs are not included.")
 
+    # problem statement
     st.markdown("### The question")
     st.markdown(
         "How much of the difference in what graduates earn four years after college goes with "
@@ -30,12 +32,14 @@ def render():
         "especially when one school costs a lot more than the other."
     )
 
+    # quick numbers about the cleaned data
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Programs analyzed", f"{len(programs):,}")
     col2.metric("Institutions", f"{programs['OPEID6'].nunique():,}")
     col3.metric("Detailed majors", f"{programs['CIPCODE'].nunique():,}")
     col4.metric("Median earnings, 4 years out", money(programs["EARN_MDN_4YR"].median()))
 
+    # short version of the result, the numbers come from the main split
     st.markdown("### The short answer")
     st.markdown(
         f"On colleges the models never saw, **major alone explains about {r2['Major only']:.0%}** of the "

@@ -7,12 +7,14 @@ from utils.shared import BLUE, DARK_GRAY, GRAY, load_results, money, style
 
 def render():
     results = load_results()
+    # Mann Whitney result for computer science and the OLS table
     test = results["mann_whitney"]
     ols = results["ols"]
 
     st.title("Public vs. private nonprofit colleges")
 
     col1, col2 = st.columns([2, 3])
+    # left: one major (computer science) compared with the Mann Whitney test
     with col1:
         st.markdown(f"#### One major: {test['major']}")
         st.metric("Median program, private nonprofit", money(test["median_private"]))
@@ -21,6 +23,7 @@ def render():
         st.caption(f"{test['n_public']} programs")
         st.markdown(f"Mann Whitney U test: p = {test['p_value']:.4f}. I used this test instead of a t test "
                     "because earnings are skewed and it does not assume a normal distribution.")
+    # right: OLS estimates as dots with 95% confidence intervals
     with col2:
         labels = ["No controls", "+ major family", "+ major family<br>+ college traits"]
         fig = go.Figure(go.Scatter(
@@ -35,6 +38,7 @@ def render():
         st.caption("OLS regressions on all majors with 95% confidence intervals. The standard errors are "
                    "clustered by college, since programs at the same college are related.")
 
+    # percent differences from the 3 OLS models (no controls, + major, + traits)
     no_controls = ols["pct_difference"][0]
     with_major = ols["pct_difference"][1]
     with_traits = ols["pct_difference"][2]

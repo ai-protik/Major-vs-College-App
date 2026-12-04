@@ -13,6 +13,7 @@ def render():
         "know its major, compared with if you only know things about its college?**"
     )
 
+    # the three models side by side
     col1, col2, col3 = st.columns(3)
     col1.markdown("#### Model 1\n**Major family only**\n\nWhich major family the program is in.")
     col2.markdown("#### Model 2\n**College traits only**\n\nAdmission rate, cost of attendance, graduation "
@@ -21,6 +22,7 @@ def render():
     col3.markdown("#### Model 3\n**Both**\n\nIf this one is barely better than Model 1, then the college "
                   "doesn't add much once you know the major.")
 
+    # how the comparison is kept fair (same rows, split by college, 5 splits)
     st.markdown("### Keeping the comparison fair")
     st.markdown(
         f"All of the models use the same {results['n_rows']:,} programs at "
@@ -33,6 +35,7 @@ def render():
         "repeated with five different random splits to see how much the numbers move around."
     )
 
+    # the other analyses that come after the main one
     st.markdown("### Follow up analyses")
     st.markdown(
         "* Inside engineering, business, computer science, visual and performing arts, English, history, "
@@ -43,6 +46,7 @@ def render():
         "* Logistic regression and a decision tree that predict whether a program earns above the median.\n"
         "* The main comparison again, but with earnings 7 years after finishing."
     )
+    # answer to Prof. Yun's question about doing it at the college level
     st.markdown("### Why the unit is the program")
     st.markdown(
         "Every model treats one program (one major at one college) as one data point. If I averaged up "

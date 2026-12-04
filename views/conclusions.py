@@ -6,14 +6,17 @@ from utils.shared import load_results, main_split_r2
 
 
 def render():
+    # pull out the numbers the text needs so they always match the other pages
     results = load_results()
     r2, _ = main_split_r2()
     fields = results["fields"].set_index("field")["gain"]
+    # row 2 is the model with major family and college traits as controls
     with_traits = results["ols"]["pct_difference"][2]
     seven = analysis.summarize(results["seven_years"]).pivot(index="model", columns="outcome", values="mean")
 
     st.title("Conclusions")
 
+    # main findings, written as short paragraphs
     st.header("Key insights")
     st.markdown(
         f"Major matters more than college. On colleges the models never saw, major family alone explains "
@@ -39,6 +42,7 @@ def render():
         "fields it makes sense to compare the specific programs. None of this proves cause and effect."
     )
 
+    # limitations that apply to every result
     st.header("Limitations")
     st.markdown(
         "* Only bachelor's programs that report earnings (38% of them), so small programs are mostly hidden.\n"

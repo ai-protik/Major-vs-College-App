@@ -7,11 +7,13 @@ from utils.shared import BLUE, GRAY, load_results, money, style
 
 
 def render():
+    # get the classification results (already computed in shared.py)
     results = load_results()
     clf = results["classification"]
 
     st.title("Predicting high earners")
 
+    # accuracy of both models next to the guessing baseline
     col1, col2, col3 = st.columns(3)
     col1.metric("Logistic regression accuracy", f"{clf['logistic_accuracy']:.0%}")
     col2.metric("Decision tree accuracy", f"{clf['tree_accuracy']:.0%}")
@@ -20,6 +22,7 @@ def render():
                "programs used in the models. Tested on colleges the models never saw.")
 
     col1, col2 = st.columns(2)
+    # left: confusion matrix for logistic regression, right: what the tree relies on
     with col1:
         fig = px.imshow(clf["logistic_confusion"], text_auto=",", color_continuous_scale=["#FFFFFF", BLUE],
                         x=["Predicted below", "Predicted above"], y=["Actually below", "Actually above"])
@@ -42,6 +45,7 @@ def render():
         st.plotly_chart(style(fig, 360), use_container_width=True)
         st.caption("Traits with importance under 0.005 are not shown.")
 
+    # what the classification part shows
     st.markdown("The major family does most of the work in sorting high and low earning programs, and "
                 "graduation rate is the college trait that matters the most. This matches what the "
                 "regression models showed.")

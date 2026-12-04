@@ -9,14 +9,17 @@ from utils.shared import BLUE, DARK_GRAY, GRAY, load_results, main_split_r2, mon
 def render():
     results = load_results()
     r2, rmse = main_split_r2()
+    # lowest and highest R^2 across the 5 splits, for the error bars
     ranges = analysis.summarize(results["three_models"]).set_index("model").loc[analysis.MODEL_NAMES]
     values = r2.loc[analysis.MODEL_NAMES]
+    # how much each side adds on top of the other, in R^2 points
     college_adds = (values["Both"] - values["Major only"]) * 100
     major_adds = (values["Both"] - values["College only"]) * 100
 
     st.title("Major vs. college")
 
     col1, col2 = st.columns([3, 2])
+    # bar chart of the three models
     with col1:
         bar_labels = [f"{v:.0%}" for v in values]
         fig = go.Figure(go.Bar(
@@ -30,6 +33,7 @@ def render():
         st.plotly_chart(style(fig, 440), use_container_width=True)
         st.caption("Bars are the main 80/20 split. The lines go from the lowest to the highest R² across "
                    "five splits by institution.")
+    # the same comparison as numbers
     with col2:
         st.metric("College traits add on top of major", f"+{college_adds:.0f} points")
         st.metric("Major adds on top of college traits", f"+{major_adds:.0f} points")
@@ -42,6 +46,7 @@ def render():
         f"it is about {values['College only']:.0%}. Adding the college to the major does help, by about "
         f"{college_adds:.0f} points, but the major is doing most of the work."
     )
+    # link to the earlier research
     st.markdown(
         "This fits with earlier research. Dale and Krueger (2002) compared students who were admitted to "
         "similar colleges and found that going to the more selective one made little difference in "
