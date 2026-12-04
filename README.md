@@ -3,8 +3,10 @@
 This is the web app for my DS 201 final project (Principles of Data Science, Fall 2026, Lafayette College).
 
 **Author:** A I Sufian Murad Protik
-**Live app:** (link here after deploying)
-**Data and analysis code:** in my other repo for this project (notebooks, cleaning, models).
+
+**Live app:** https://major-vs-college.streamlit.app/
+
+**Data and analysis code:** https://github.com/ai-protik/Major-vs-College-Analysis
 
 The app looks at 24,822 U.S. bachelor’s programs and asks how much of the variation in early career earnings goes with the **major** and how much goes with the **college’s traits**. The data is from College Scorecard (October 15, 2026 release). The app is also my write up for the project, so every page has a chart and a written takeaway.
 
